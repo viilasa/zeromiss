@@ -1,0 +1,15 @@
+ref,title,purpose,area,property_type,beds,price_aed,url,size_sqft,furnished,view,parking
+DEMO-101,Bright 2BR with marina view,sale,Dubai Marina,apartment,2,2400000,,1250,no,marina,1
+DEMO-102,Furnished 1BR near the tram,rent,Dubai Marina,apartment,1,115000,,820,yes,partial sea,1
+DEMO-103,Spacious 3BR family apartment,sale,Dubai Marina,apartment,3,3900000,,1900,no,sea,2
+DEMO-201,Studio close to metro,sale,JLT,apartment,0,650000,,450,no,lake,1
+DEMO-202,2BR with lake view,rent,JLT,apartment,2,145000,,1300,no,lake,1
+DEMO-301,1BR with Burj Khalifa view,sale,Downtown Dubai,apartment,1,1950000,,850,no,Burj Khalifa,1
+DEMO-302,2BR luxury apartment,rent,Downtown Dubai,apartment,2,240000,,1400,yes,boulevard,1
+DEMO-401,Modern 1BR canal side,sale,Business Bay,apartment,1,1250000,,780,no,canal,1
+DEMO-402,Studio with canal view,rent,Business Bay,apartment,0,70000,,480,yes,canal,1
+DEMO-501,4BR villa on a quiet street,sale,Dubai Hills Estate,villa,4,6800000,,3600,no,park,2
+DEMO-502,3BR townhouse near the park,rent,Dubai Hills Estate,townhouse,3,260000,,2400,no,community,2
+DEMO-601,Affordable 1BR for investors,sale,JVC,apartment,1,720000,,750,no,community,1
+DEMO-602,2BR with balcony,rent,JVC,apartment,2,95000,,1150,no,pool,1
+DEMO-701,Signature 5BR villa,sale,Palm Jumeirah,villa,5,32000000,,7000,no,sea,4

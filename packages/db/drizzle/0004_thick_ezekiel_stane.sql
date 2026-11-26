@@ -1,0 +1,1 @@
+ALTER TABLE "organizations" ADD COLUMN "wa_two_step_pin" text;

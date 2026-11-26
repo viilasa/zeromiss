@@ -1,0 +1,4 @@
+ref,title,purpose,area,property_type,beds,price_aed,url,size_sqft,furnished,view,parking
+DEMO-101,Bright 2BR with marina view,sale,Dubai Marina,apartment,2,2400000,,1250,no,marina,1
+DEMO-102,Furnished 1BR near the tram,rent,Dubai Marina,apartment,1,115000,,820,yes,partial sea,1
+DEMO-103,Spacious 3BR family apartment,sale,Dubai Marina,apartment,3,3900000,,1900,no,sea,2

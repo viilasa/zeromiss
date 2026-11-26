@@ -1,0 +1,32 @@
+{
+  "name": "Demo Realty Dubai",
+  "timezone": "Asia/Dubai",
+  "defaultLanguage": "en",
+  "aiTone": "friendly, professional, concise",
+  "agents": [
+    {
+      "name": "Agent One",
+      "whatsappNumber": "+971500000001",
+      "areas": ["Dubai Marina", "JLT", "Palm Jumeirah"],
+      "weeklyAvailability": {
+        "mon": [["09:00", "18:00"]],
+        "tue": [["09:00", "18:00"]],
+        "wed": [["09:00", "18:00"]],
+        "thu": [["09:00", "18:00"]],
+        "sat": [["10:00", "16:00"]]
+      }
+    },
+    {
+      "name": "Agent Two",
+      "whatsappNumber": "+971500000002",
+      "areas": ["Downtown Dubai", "Business Bay", "Dubai Hills Estate", "JVC"],
+      "weeklyAvailability": {
+        "mon": [["10:00", "19:00"]],
+        "tue": [["10:00", "19:00"]],
+        "wed": [["10:00", "19:00"]],
+        "fri": [["14:00", "19:00"]],
+        "sun": [["10:00", "16:00"]]
+      }
+    }
+  ]
+}

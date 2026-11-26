@@ -1,0 +1,35 @@
+{
+  "name": "@zeromiss/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:api": "tsx watch --clear-screen=false src/index.ts",
+    "dev:worker": "tsx watch --clear-screen=false src/worker.ts",
+    "start": "tsx src/index.ts",
+    "worker": "tsx src/worker.ts",
+    "seed": "tsx src/scripts/seed.ts",
+    "chat": "tsx src/scripts/chat.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "connect-whatsapp": "tsx src/scripts/connect-whatsapp.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
+    "@hono/node-server": "^2.1.11",
+    "@zeromiss/db": "workspace:^",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "hono": "^4.13.21",
+    "jose": "^6.2.18",
+    "pg-boss": "^12.39.0",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.2.0",
+    "vitest": "^5.1.1"
+  }
+}
