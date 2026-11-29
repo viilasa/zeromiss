@@ -2,7 +2,7 @@
 // Cloudflare build settings: Root directory = apps/web, Build command = pnpm build, Deploy command = npx wrangler deploy
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "zeromiss-web",
+  "name": "zeromiss",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
