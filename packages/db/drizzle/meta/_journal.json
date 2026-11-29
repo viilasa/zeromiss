@@ -36,6 +36,13 @@
       "when": 1795706129860,
       "tag": "0004_thick_ezekiel_stane",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795964611547,
+      "tag": "0005_parallel_machine_man",
+      "breakpoints": true
     }
   ]
 }

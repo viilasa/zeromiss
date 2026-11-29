@@ -1,0 +1,1 @@
+ALTER TABLE "messages" ADD COLUMN "ai_attempts" smallint DEFAULT 0 NOT NULL;

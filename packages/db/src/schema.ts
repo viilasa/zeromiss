@@ -202,6 +202,8 @@ export const messages = pgTable(
     /** Unique → inbound dedupe key. Null until an outbound send is acknowledged. */
     waMessageId: text('wa_message_id').unique(),
     sender: messageSenderEnum('sender').notNull(),
+    /** How many times the AI tried to answer this inbound message (Cloudflare retry sweep caps it). */
+    aiAttempts: smallint('ai_attempts').notNull().default(0),
     createdAt: createdAt(),
   },
   (t) => [index('messages_lead_created_idx').on(t.leadId, t.createdAt)],

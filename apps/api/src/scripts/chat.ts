@@ -10,7 +10,7 @@
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { and, asc, createDb, eq, gt, leads, messages, organizations } from '@zeromiss/db';
-import { loadEnv } from '../env.ts';
+import { loadEnv } from '../env.node.ts';
 import { buildTextWebhook, postSignedWebhook, SIM_PHONE_NUMBER_ID } from './sim.ts';
 
 const { values: args } = parseArgs({

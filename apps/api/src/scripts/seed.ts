@@ -13,7 +13,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { agents, and, createDb, eq, listings, organizations, sql } from '@zeromiss/db';
-import { loadEnv } from '../env.ts';
+import { loadEnv } from '../env.node.ts';
 import { encrypt, parseKey } from '../lib/crypto.ts';
 import { parseListingsCsv } from '../seed/csv.ts';
 import { SIM_PHONE_NUMBER_ID } from './sim.ts';

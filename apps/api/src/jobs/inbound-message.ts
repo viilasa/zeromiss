@@ -36,6 +36,8 @@ export interface InboundDeps {
   logger: Logger;
   models: AgentModels;
   encryptionKey: Buffer | null;
+  /** Contents of ai/prompts/system.md. */
+  systemTemplate: string;
   template: { name: string; lang: string };
   founderWhatsapp: string | undefined;
 }
@@ -155,7 +157,7 @@ export async function handleInboundMessage(
   const result = await runAgent({
     client: deps.anthropic,
     models: deps.models,
-    systemStable: renderSystemPrompt(org),
+    systemStable: renderSystemPrompt(deps.systemTemplate, org),
     systemContext: renderContext(org, lead, matches),
     history,
     execute,

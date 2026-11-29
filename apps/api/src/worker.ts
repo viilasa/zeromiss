@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { createDb } from '@zeromiss/db';
-import { loadEnv } from './env.ts';
+import { loadEnv } from './env.node.ts';
+import { SYSTEM_TEMPLATE } from './ai/prompt-file.ts';
 import { handleInboundMessage, type InboundDeps } from './jobs/inbound-message.ts';
 import { parseKey } from './lib/crypto.ts';
 import { createLogger } from './logger.ts';
@@ -31,6 +32,7 @@ const deps: InboundDeps = {
   logger,
   models: { primary: env.AI_MODEL, fallback: env.AI_FALLBACK_MODEL },
   encryptionKey: env.ENCRYPTION_KEY ? parseKey(env.ENCRYPTION_KEY) : null,
+  systemTemplate: SYSTEM_TEMPLATE,
   template: { name: env.WA_AGENT_TEMPLATE, lang: env.WA_AGENT_TEMPLATE_LANG },
   founderWhatsapp: env.FOUNDER_WHATSAPP,
 };

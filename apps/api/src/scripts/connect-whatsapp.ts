@@ -8,7 +8,7 @@
  */
 import { parseArgs } from 'node:util';
 import { createDb, eq, organizations } from '@zeromiss/db';
-import { loadEnv } from '../env.ts';
+import { loadEnv } from '../env.node.ts';
 import { encrypt, parseKey } from '../lib/crypto.ts';
 
 const { values: a } = parseArgs({

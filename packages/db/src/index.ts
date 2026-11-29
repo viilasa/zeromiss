@@ -12,6 +12,7 @@ export {
   gt,
   gte,
   lte,
+  lt,
   inArray,
   isNull,
   isNotNull,

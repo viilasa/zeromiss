@@ -1,0 +1,33 @@
+// Cloudflare Workers config for the API + background processing (replaces Railway).
+// Cloudflare build settings: Root directory = apps/api, Build command = (empty), Deploy command = npx wrangler deploy
+// Secrets (set in the dashboard or with `wrangler secret put`, never here):
+//   DATABASE_URL (Supabase transaction pooler, port 6543), ENCRYPTION_KEY, WA_VERIFY_TOKEN,
+//   WA_APP_SECRET, ANTHROPIC_API_KEY, FOUNDER_WHATSAPP
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "zeromiss-api",
+  "main": "src/cloudflare.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Retry any unanswered WhatsApp message every minute.
+  "triggers": { "crons": ["* * * * *"] },
+  // The system prompt lives in src/ai/prompts/system.md and is bundled as text.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  // Non-secret configuration only.
+  "vars": {
+    "NODE_ENV": "production",
+    "LOG_LEVEL": "info",
+    "WEB_ORIGIN": "https://zeromiss.viilasacontact.workers.dev,https://zeromiss.viilasa.com",
+    "SUPABASE_URL": "https://kcoitxtjjudnzuqhfisv.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_X6J8vAPeUK3a230AF0aumw_oIePIzE6",
+    "META_APP_ID": "1604175391318028",
+    "WA_GRAPH_VERSION": "v27.0",
+    "WA_DRY_RUN": "false",
+    "WA_AGENT_TEMPLATE": "zeromiss_hot_lead",
+    "WA_AGENT_TEMPLATE_LANG": "en",
+    "AI_MODEL": "claude-haiku-5-5",
+    "AI_FALLBACK_MODEL": "claude-sonnet-5-5",
+  },
+}

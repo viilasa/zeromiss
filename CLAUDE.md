@@ -15,7 +15,7 @@ ZeroMiss is an AI WhatsApp lead agent for Dubai real estate brokerages. It repli
 - WhatsApp: Meta WhatsApp Cloud API (webhooks + Graph API)
 - AI: Anthropic Claude API with tool use (`claude-haiku-5-5` default, `claude-sonnet-5-5` fallback)
 - zod validation at every boundary, pino logs, vitest tests
-- Hosting: web on Vercel, api + worker on Railway. Domains: zeromiss.viilasa.com (web), api.zeromiss.viilasa.com (api).
+- Hosting: web on Cloudflare Workers (static assets, root `wrangler.jsonc`); API + background processing on Cloudflare Workers (`apps/api/wrangler.jsonc`, entry `src/cloudflare.ts`: ctx.waitUntil instead of pg-boss, cron every minute retries unanswered messages via `jobs/retry.ts`, max 3 attempts tracked in messages.ai_attempts). Node entries (`index.ts` + `worker.ts` with pg-boss) remain for local dev / Railway. Domains: zeromiss.viilasa.com (web), api.zeromiss.viilasa.com (api).
 - Billing: Dodo Payments (subscriptions per agent seat; 14-day trial)
 
 ## Architecture
@@ -62,6 +62,9 @@ Free-form replies only within 24h of the buyer's last message. Later follow-ups 
 
 ## Env vars
 DATABASE_URL, SUPABASE_URL, SUPABASE_ANON_KEY, ANTHROPIC_API_KEY, WA_VERIFY_TOKEN, WA_APP_SECRET, WA_GRAPH_VERSION, ENCRYPTION_KEY, FOUNDER_WHATSAPP
+
+## Runtime-agnostic code rules
+- Shared modules must not import Node-only things at module level: env schema is `env.ts` (`parseEnv`), `.env` loading is `env.node.ts`; logger type is the `Logger` interface (pino on Node, `log-console.ts` on Workers); the system prompt is injected (`ai/prompt-file.ts` on Node, `.md` text import on Workers).
 
 ## Local dev notes
 - Node 22.14 locally (`.nvmrc`); Vite 8/Vitest 5 need Node `^20.19 || >=22.12`. pnpm 9 via corepack.

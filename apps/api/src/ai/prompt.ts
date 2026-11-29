@@ -1,12 +1,13 @@
-import { readFileSync } from 'node:fs';
 import type { Lead, Listing, Organization } from '@zeromiss/db';
 import { formatListing } from '../leads/listings.ts';
 
-const SYSTEM_TEMPLATE = readFileSync(new URL('./prompts/system.md', import.meta.url), 'utf8');
-
 /** Stable per-org system prompt (cached). Must not contain per-request data. */
-export function renderSystemPrompt(org: Pick<Organization, 'name' | 'aiTone'>): string {
-  return SYSTEM_TEMPLATE.replaceAll('{{org_name}}', org.name).replaceAll('{{ai_tone}}', org.aiTone);
+/** `template` = contents of prompts/system.md (read from disk on Node, bundled as text on Workers). */
+export function renderSystemPrompt(
+  template: string,
+  org: Pick<Organization, 'name' | 'aiTone'>,
+): string {
+  return template.replaceAll('{{org_name}}', org.name).replaceAll('{{ai_tone}}', org.aiTone);
 }
 
 function show<T>(v: T | null | undefined, fmt: (x: T) => string = String): string {

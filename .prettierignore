@@ -3,3 +3,4 @@ dist
 packages/db/drizzle
 .env
 CLAUDE.md
+.wrangler

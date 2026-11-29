@@ -1,8 +1,6 @@
-import { fileURLToPath } from 'node:url';
-import { config } from 'dotenv';
 import { z } from 'zod';
 
-config({ path: fileURLToPath(new URL('../../../.env', import.meta.url)) });
+/** Runtime-agnostic env schema (Node and Cloudflare Workers). Node loads .env via env.node.ts. */
 
 const optional = z
   .string()
@@ -40,7 +38,7 @@ const EnvSchema = z.object({
 
 export type Env = z.infer<typeof EnvSchema>;
 
-export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
+export function parseEnv(source: Record<string, unknown>): Env {
   const parsed = EnvSchema.safeParse(source);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`);

@@ -7,6 +7,6 @@
   "assets": {
     "directory": "./dist",
     // React Router: serve index.html for /app, /signup, /privacy, ...
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+  },
 }

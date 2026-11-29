@@ -11,43 +11,30 @@ Secrets go into each host's **Environment Variables** screen. They are never com
 
 ---
 
-## 1. Railway: API + worker
+## 1. API + background processing: Cloudflare Workers (`zeromiss-api`)
 
-1. Go to railway.com, **New Project**, choose **Deploy from GitHub repo**, and pick `viilasa/zeromiss`.
-2. That creates one service. Rename it **api**. Under **Settings**:
-   - **Config-as-code → Railway config file:** `railway/api.json`
-   - **Networking → Custom domain:** `api.zeromiss.viilasa.com`. Railway shows a CNAME target; add it in DNS (step 4).
-3. In the same project, click **New**, then **GitHub Repo**, and pick `viilasa/zeromiss` again. Rename it **worker**.
-   - **Config-as-code → Railway config file:** `railway/worker.json`
-   - No domain needed.
-4. **Variables:** set these on **both** services. Tip: create a **Shared Variable** group and attach it to both.
+The API runs as a Cloudflare Worker (`apps/api/wrangler.jsonc`, entry `apps/api/src/cloudflare.ts`). New WhatsApp messages are processed right after the webhook returns (`ctx.waitUntil`), and a cron runs every minute to retry any unanswered message (max 3 attempts). The Railway configs in `railway/` stay as an alternative.
 
-| Variable                 | Value                                                                                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`               | `production`                                                                                                                                   |
-| `DATABASE_URL`           | Supabase → **Connect → Session pooler** URI (IPv4; Railway can't reach the direct `db.` host). The password must be URL-encoded (`@` → `%40`). |
-| `SUPABASE_URL`           | `https://kcoitxtjjudnzuqhfisv.supabase.co`                                                                                                     |
-| `SUPABASE_ANON_KEY`      | your `sb_publishable_…` key                                                                                                                    |
-| `ANTHROPIC_API_KEY`      | from console.anthropic.com                                                                                                                     |
-| `AI_MODEL`               | `claude-haiku-5-5`                                                                                                                             |
-| `AI_FALLBACK_MODEL`      | `claude-sonnet-5-5`                                                                                                                            |
-| `ENCRYPTION_KEY`         | **same value as your local `.env`** (tokens encrypted locally must stay readable)                                                              |
-| `WA_APP_SECRET`          | Meta app → App settings → Basic → App secret                                                                                                   |
-| `WA_VERIFY_TOKEN`        | same as local `.env`                                                                                                                           |
-| `WA_GRAPH_VERSION`       | `v27.0`                                                                                                                                        |
-| `WA_DRY_RUN`             | `false`                                                                                                                                        |
-| `WA_AGENT_TEMPLATE`      | `zeromiss_hot_lead`                                                                                                                            |
-| `WA_AGENT_TEMPLATE_LANG` | `en`                                                                                                                                           |
-| `META_APP_ID`            | `1604175391318028`                                                                                                                             |
-| `FOUNDER_WHATSAPP`       | your number, `+971…` (fallback for hot-lead alerts)                                                                                            |
-| `WEB_ORIGIN`             | `https://zeromiss.viilasa.com`                                                                                                                 |
-| `LOG_LEVEL`              | `info`                                                                                                                                         |
+1. **Workers & Pages → Create → Import a repository →** `viilasa/zeromiss`
+   - Project name: `zeromiss-api`
+   - **Root directory:** `apps/api`
+   - **Build command:** leave empty (wrangler bundles the TypeScript itself)
+   - **Deploy command:** `npx wrangler deploy`
+2. Non-secret settings are in `apps/api/wrangler.jsonc` (`vars`). Add the **secrets** under the Worker's **Settings → Variables and Secrets** (type: Secret):
 
-`PORT` is set by Railway automatically. The API runs `pnpm db:migrate` before each deploy, so the database stays up to date.
+| Secret              | Value                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`      | Supabase **Connect → Transaction pooler** URI (port **6543**), password URL-encoded (`@` → `%40`) |
+| `ENCRYPTION_KEY`    | **same value as your local `.env`**                                                               |
+| `WA_VERIFY_TOKEN`   | same as local `.env`                                                                              |
+| `WA_APP_SECRET`     | Meta app → App settings → Basic → App secret                                                      |
+| `ANTHROPIC_API_KEY` | console.anthropic.com                                                                             |
+| `FOUNDER_WHATSAPP`  | your number `+971…`                                                                               |
 
-Check: open `https://<api-service>.up.railway.app/health`. It should show `{"ok":true,"db":"up"}`.
+3. Check: `https://zeromiss-api.<your-subdomain>.workers.dev/health` should show `{"ok":true,"db":"up"}`.
+4. Database migrations aren't run by Cloudflare. Run `pnpm db:migrate` from your laptop after pulling schema changes.
 
----
+Free-plan note: Workers Free allows 10 ms of CPU per request. Waiting for Claude or the database doesn't count, but if logs show "exceeded CPU" errors, upgrade to Workers Paid ($5/month).
 
 ## 2. Vercel: web
 

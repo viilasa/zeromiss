@@ -3,7 +3,7 @@ import { createDb } from '@zeromiss/db';
 import { createApp } from './app.ts';
 import { createTokenVerifier } from './auth.ts';
 import { parseKey } from './lib/crypto.ts';
-import { loadEnv } from './env.ts';
+import { loadEnv } from './env.node.ts';
 import { ingestWebhook } from './ingest.ts';
 import { createLogger } from './logger.ts';
 import { createBoss, createEnqueue } from './queue.ts';
