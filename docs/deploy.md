@@ -70,6 +70,16 @@ Check: open `https://<api-service>.up.railway.app/health`. It should show `{"ok"
 
 ---
 
+### 2b. Alternative: Cloudflare (instead of Vercel)
+
+Use this if viilasa.com's DNS is already on Cloudflare. **Workers & Pages → Create → Import a repository** (`viilasa/zeromiss`):
+
+- **Root directory:** `apps/web` (important: the repo root holds several apps)
+- **Build command:** `pnpm build`
+- **Deploy command:** `npx wrangler deploy` (uses `apps/web/wrangler.jsonc`: static assets + SPA routing)
+- **Build variables** (Settings → Build → Variables, not runtime variables, because Vite bakes them in at build time): the same `VITE_…` list as Vercel above.
+- **Custom domain:** Settings → Domains & Routes → add `zeromiss.viilasa.com` (DNS is created automatically when the zone is on Cloudflare).
+
 ## 3. DNS (where viilasa.com is managed)
 
 | Type  | Name           | Value                                                    |
