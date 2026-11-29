@@ -17,7 +17,8 @@
     "db:migrate": "pnpm --filter @zeromiss/db migrate",
     "seed": "pnpm --filter @zeromiss/api seed",
     "chat": "pnpm --filter @zeromiss/api chat",
-    "connect-whatsapp": "pnpm --filter @zeromiss/api connect-whatsapp"
+    "connect-whatsapp": "pnpm --filter @zeromiss/api connect-whatsapp",
+    "build:web": "pnpm --filter @zeromiss/web build"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

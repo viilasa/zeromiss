@@ -1,0 +1,12 @@
+// Cloudflare Workers (static assets) config, used when Cloudflare builds from the repo root.
+// Cloudflare build settings: Root directory = (empty / repo root), Build command = pnpm build:web, Deploy command = npx wrangler deploy
+// (apps/web/wrangler.jsonc does the same if the root directory is set to apps/web.)
+{
+  "name": "zeromiss-web",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./apps/web/dist",
+    // React Router: serve index.html for /app, /signup, /privacy, ...
+    "not_found_handling": "single-page-application"
+  }
+}
