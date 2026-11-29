@@ -10,6 +10,8 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
+  // Keep variables/secrets added in the Cloudflare dashboard when deploying from GitHub.
+  "keep_vars": true,
   "observability": { "enabled": true },
   // Retry any unanswered WhatsApp message every minute.
   "triggers": { "crons": ["* * * * *"] },
