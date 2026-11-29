@@ -165,7 +165,11 @@ export async function launchEmbeddedSignup(): Promise<EmbeddedSignupResult> {
         config_id: CONFIG_ID,
         response_type: 'code',
         override_default_response_type: true,
-        extras: { version: 'v5' },
+        extras: {
+          version: 'v5',
+          // WhatsApp Business app numbers ("coexistence") need extra Meta approval; hidden until enabled.
+          features: [{ name: 'whatsapp_business_app_onboarding', enabled: false }],
+        },
       },
     );
   });

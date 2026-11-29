@@ -33,9 +33,9 @@ function FacebookConnect() {
     <div className="rounded-2xl bg-light p-5">
       <p className="font-semibold">Connect in about 2 minutes</p>
       <p className="mt-1 text-sm text-muted">
-        Log in with Facebook, choose or create your WhatsApp Business number, and you’re done. Uses
-        Meta’s official WhatsApp Cloud API. Numbers already on the WhatsApp Business app can be
-        connected too.
+        Log in with Facebook, then choose or add the WhatsApp number your leads message. Uses Meta’s
+        official WhatsApp Cloud API. Use a number that isn’t active on the WhatsApp or WhatsApp
+        Business app (a new number is easiest); you’ll verify it by SMS or call.
       </p>
       <button
         type="button"
