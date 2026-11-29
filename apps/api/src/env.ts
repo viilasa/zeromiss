@@ -39,7 +39,11 @@ const EnvSchema = z.object({
 export type Env = z.infer<typeof EnvSchema>;
 
 export function parseEnv(source: Record<string, unknown>): Env {
-  const parsed = EnvSchema.safeParse(source);
+  // Trim pasted values (dashboards often keep a trailing space or newline, which breaks secrets).
+  const trimmed = Object.fromEntries(
+    Object.entries(source).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]),
+  );
+  const parsed = EnvSchema.safeParse(trimmed);
   if (!parsed.success) {
     const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`);
     throw new Error(`Invalid environment:\n${issues.join('\n')}\nSee .env.example.`);

@@ -43,3 +43,15 @@ describe('listings CSV', () => {
     ).toThrow(/row 2: purpose/);
   });
 });
+
+describe('parseEnv', () => {
+  it('trims pasted values', async () => {
+    const { parseEnv } = await import('../src/env.ts');
+    const env = parseEnv({
+      DATABASE_URL: ' postgresql://u:p@h:5432/db\n',
+      WA_APP_SECRET: 'abc123 \n',
+    });
+    expect(env.WA_APP_SECRET).toBe('abc123');
+    expect(env.DATABASE_URL).toBe('postgresql://u:p@h:5432/db');
+  });
+});
