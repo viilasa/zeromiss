@@ -34,9 +34,17 @@ function FacebookConnect() {
       <p className="font-semibold">Connect in about 2 minutes</p>
       <p className="mt-1 text-sm text-muted">
         Log in with Facebook, then choose or add the WhatsApp number your leads message. Uses Meta’s
-        official WhatsApp Cloud API. Use a number that isn’t active on the WhatsApp or WhatsApp
-        Business app (a new number is easiest); you’ll verify it by SMS or call.
+        official WhatsApp Cloud API; you’ll verify the number by SMS or call.
       </p>
+      <div role="note" className="mt-3 rounded-xl border border-amber/40 bg-amber/15 p-3 text-sm">
+        <p className="font-semibold">Use a new number</p>
+        <p className="mt-1">
+          Numbers that are active on the WhatsApp or WhatsApp Business app can’t be connected yet.
+          Use a number that has never been on WhatsApp (a new SIM or second line is easiest), or
+          delete the WhatsApp account on that number first (Settings → Account → Delete my
+          account). Deleting erases that number’s WhatsApp chats.
+        </p>
+      </div>
       <button
         type="button"
         onClick={() => connect.mutate()}
